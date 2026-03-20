@@ -1,6 +1,6 @@
-import { createApp }   from 'vue'
+import { createApp } from 'vue'
 import { createPinia } from 'pinia'
-import router          from './router/index.js'
+import router from './router/index.js'
 import './assets/styles.css'
 
 // ── Phase 1: mount loader immediately so the screen is never blank ────────────
@@ -10,7 +10,7 @@ loaderApp.mount('#app')
 
 // ── Phase 2: build store chain + open IndexedDB (+ optional Supabase sync) ───
 import { initApi } from './data/api.js'
-
+navigator.serviceWorker.register('/src/flow/sw/worker.js', { type: 'module' })
 async function bootstrap() {
   try {
     await initApi()
@@ -32,7 +32,7 @@ async function bootstrap() {
     import('./composables/useNotify.js').then(({ useNotify }) => {
       const { notify } = useNotify()
       notify.error(`Unexpected error: ${err?.message || err}`, 8000)
-    }).catch(() => {})
+    }).catch(() => { })
   }
 
   app.config.warnHandler = (msg) => {
